@@ -69,7 +69,8 @@ Where:
 - *Windows*:
   - a borderless full-screen window with `borderlessResizable` keeps its size when it is minimized and restored ([#171](https://github.com/pthom/hello_imgui/issues/171));
   - `main()` gets the command line in an app made with `hello_imgui_add_app`;
-  - borderless windows: no resize handle in full screen, and the handle follows a slow drag.
+  - borderless windows: no resize handle in full screen, and the handle follows a slow drag;
+  - DirectX 11 and 12: the image follows a resized window, and the mouse lines up at a display scale other than 100%. The swapchain kept its first size, and Windows stretched the image.
 - *macOS*: an app starts while the display sleeps (no monitor reported). It crashed.
 - *SDL*: the DPI factor comes from the window's display, not from display 0.
 - *Safari*: the canvas follows the page zoom.

@@ -243,6 +243,30 @@ namespace HelloImGui
             return frameCtx;
         }
 
+        // Resizes the swapchain's buffers to the window's client area (in pixels), when the window size changed
+        void ResizeSwapChainToClientArea()
+        {
+            auto & gDxGlobals = GetDx12Globals();
+
+            DXGI_SWAP_CHAIN_DESC1 desc;
+            gDxGlobals.pSwapChain->GetDesc1(&desc);
+            HWND hwnd = nullptr;
+            gDxGlobals.pSwapChain->GetHwnd(&hwnd);
+            RECT clientRect;
+            ::GetClientRect(hwnd, &clientRect);
+            UINT width = (UINT)(clientRect.right - clientRect.left);
+            UINT height = (UINT)(clientRect.bottom - clientRect.top);
+
+            bool isMinimized = (width == 0 || height == 0);
+            bool isSameSize = (width == desc.Width && height == desc.Height);
+            if (isMinimized || isSameSize)
+                return;
+
+            CleanupRenderTarget();
+            gDxGlobals.pSwapChain->ResizeBuffers(0, width, height, desc.Format, desc.Flags);
+            CreateRenderTarget();
+        }
+
     } // namespace Dx12Setup
 
 
@@ -266,6 +290,7 @@ namespace HelloImGui
 
         callbacks->Impl_NewFrame_3D = [callbacks]
         {
+            Dx12Setup::ResizeSwapChainToClientArea();
             ImGui_ImplDX12_NewFrame();
         };
 

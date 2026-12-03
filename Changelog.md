@@ -8,6 +8,8 @@
 * The vcpkg baseline is updated (Dear ImGui 1.93.1), and `vcpkg.json` no longer pins glfw 3.3.8.
 * With `HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE`, CMake stops with a clear message when the imgui package is older than 1.93.0.
 
+**Windows apps without console:** when an exception escapes `main()`, a message box shows its message, instead of an abort with no message (`HELLOIMGUI_WIN32_AUTO_WINMAIN`, ON by default).
+
 # v1.93.100
 
 Dear ImGui 1.93.1, touch screens through [ImGuiTouch](https://github.com/pthom/imgui_touch), callbacks that add instead of replace, and a window that follows a monitor's change of scale on Windows (opt-in). There was no v1.93.0 of Hello ImGui: this release follows v1.92.901.

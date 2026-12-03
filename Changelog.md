@@ -8,6 +8,8 @@
 * The vcpkg baseline is updated (Dear ImGui 1.93.1), and `vcpkg.json` no longer pins glfw 3.3.8.
 * With `HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE`, CMake stops with a clear message when the imgui package is older than 1.93.0.
 
+**Assets of parallel builds:** the apps of a project copy their assets into the shared `bin/assets` one at a time (a lock). With a parallel build, two apps copying the same file could fail, and leave an app without its assets ([#172](https://github.com/pthom/hello_imgui/issues/172)).
+
 **Windows apps without console:** when an exception escapes `main()`, a message box shows its message, instead of an abort with no message (`HELLOIMGUI_WIN32_AUTO_WINMAIN`, ON by default).
 
 # v1.93.100

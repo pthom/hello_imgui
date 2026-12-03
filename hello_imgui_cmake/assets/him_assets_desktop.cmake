@@ -35,31 +35,12 @@ function(hello_imgui_bundle_assets_from_folder app_name assets_folder)
         _do_install_asset(${app_name} ${child} assets/)
     endforeach()
 
-    # Copy at build time
-    if (true)
-        FILE(GLOB_RECURSE children_files_only LIST_DIRECTORIES false RELATIVE ${assets_folder} ${assets_folder}/*)
-        hello_imgui_get_real_output_directory(${app_name} real_output_directory)
-        set(dst_folder "${real_output_directory}/assets")
-        # Collect unique parent directories so we can create them before copying
-        # (cmake -E copy_if_different does not create parent directories,
-        # and with parallel builds the directory may not exist yet)
-        set(_asset_dirs "")
-        foreach(child ${children_files_only})
-            get_filename_component(_child_dir "${dst_folder}/${child}" DIRECTORY)
-            list(APPEND _asset_dirs "${_child_dir}")
-        endforeach()
-        list(REMOVE_DUPLICATES _asset_dirs)
-        foreach(_dir ${_asset_dirs})
-            add_custom_command(TARGET ${app_name} POST_BUILD
-                COMMAND ${CMAKE_COMMAND} -E make_directory "${_dir}")
-        endforeach()
-        foreach(child ${children_files_only})
-            add_custom_command(TARGET ${app_name} POST_BUILD
-                COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                    "${assets_folder}/${child}"
-                    "${dst_folder}/${child}")
-        endforeach ()
-    endif()
+    # Copy at build time, under a lock: the apps may share their output folder
+    hello_imgui_get_real_output_directory(${app_name} real_output_directory)
+    add_custom_command(TARGET ${app_name} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} "-DSRC=${assets_folder}" "-DDST=${real_output_directory}/assets"
+            -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/him_copy_assets_locked.cmake"
+        VERBATIM)
 
     if (WIN32)
         # Fix msvc quirk: set the debugger working dir to the exe dir!

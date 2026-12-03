@@ -88,8 +88,15 @@ namespace HelloImGui { namespace BackendApi
             // (the Android emulator's EGL has none). Probe with a hidden window, and fall back to no multisampling.
             if (! CanCreateWindowWithCurrentGlAttributes())
             {
+                #ifdef __ANDROID__
+                // stderr does not reach logcat
+                SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,
+                            "HelloImGui: no multisampled window surface (%s). Running without anti-aliasing.",
+                            SDL_GetError());
+                #else
                 fprintf(stderr, "HelloImGui: no multisampled window surface (%s). Running without anti-aliasing.\n",
                         SDL_GetError());
+                #endif
                 effectiveSamples = 0;
             }
         }

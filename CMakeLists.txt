@@ -301,6 +301,8 @@ mark_as_advanced(HELLO_IMGUI_IMGUI_SHARED)
 #    mkdir build && cd build
 #    cmake ..
 #
+# In hello_imgui's own folder, vcpkg reads the manifest vcpkg.json instead: use the presets build_vcpkg_*
+#
 # Note: under windows, you could specify a static triplet (x64-windows-static):
 #     ./vcpkg/vcpkg install freetype:x64-windows-static glfw3:x64-windows-static
 #
@@ -323,6 +325,9 @@ mark_as_advanced(HELLO_IMGUI_IMGUI_SHARED)
 #    export CMAKE_TOOLCHAIN_FILE=$(pwd)/vcpkg/scripts/buildsystems/vcpkg.cmake
 #    mkdir build && cd build
 #    cmake .. -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=ON
+#
+# In hello_imgui's own folder, use the preset build_vcpkg_imgui_package
+# (or -DVCPKG_MANIFEST_FEATURES=imgui-package -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=ON)
 #
 option(HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE "Use imgui from cmake package (provided by vcpkg for example) * Must be on docking branch*" OFF)
 

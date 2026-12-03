@@ -260,6 +260,38 @@ endfunction()
 ###################################################################################################
 # Build imgui: API = him_build_imgui + him_install_imgui (to be called at the end)
 ###################################################################################################
+# A packaged imgui must be recent enough for hello_imgui, imgui_kit and imgui_touch.
+# vcpkg's imgui has no package version file: the version is read from its imgui.h
+function(_him_check_imgui_package_version)
+    # The oldest Dear ImGui that compiles hello_imgui and its libraries: raise it when the code uses a newer API
+    set(min_version_num 19300)
+    math(EXPR min_major "${min_version_num} / 10000")
+    math(EXPR min_minor "${min_version_num} / 100 % 100")
+    math(EXPR min_patch "${min_version_num} % 100")
+    set(min_version "${min_major}.${min_minor}.${min_patch}")
+
+    get_target_property(include_dirs imgui::imgui INTERFACE_INCLUDE_DIRECTORIES)
+    foreach(dir ${include_dirs})
+        if (EXISTS ${dir}/imgui.h)
+            file(STRINGS ${dir}/imgui.h version_line REGEX "^#define IMGUI_VERSION ")
+            file(STRINGS ${dir}/imgui.h version_num_line REGEX "^#define IMGUI_VERSION_NUM ")
+            string(REGEX MATCH "\"(.*)\"" _ "${version_line}")
+            set(version ${CMAKE_MATCH_1})
+            string(REGEX MATCH "[0-9]+" version_num "${version_num_line}")
+            if (version_num LESS min_version_num)
+                message(FATAL_ERROR "
+            hello_imgui needs Dear ImGui ${min_version} or later, but the imgui package is ${version}
+            (${dir}/imgui.h). You should either
+                - update the imgui package (with vcpkg: a newer baseline)
+                - or use hello_imgui's own imgui: -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=OFF
+            ")
+            endif()
+            message(STATUS "HelloImGui: imgui package version ${version}")
+            return()
+        endif()
+    endforeach()
+endfunction()
+
 function(him_build_imgui)
     # check that HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE is on if a package is found
     find_package(imgui CONFIG QUIET)
@@ -271,11 +303,19 @@ function(him_build_imgui)
                 - or uninstall the imgui package (e.g. vcpkg remove imgui)
         ")
     endif()
+    if(HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE AND NOT imgui_FOUND)
+        message(FATAL_ERROR "
+            HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE is ON, but find_package(imgui) finds no imgui package.
+            With hello_imgui's vcpkg.json, imgui comes with its feature imgui-package:
+                - use the preset build_vcpkg_imgui_package
+                - or set -DVCPKG_MANIFEST_FEATURES=imgui-package -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=ON
+        ")
+    endif()
 
     message(STATUS "HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE is ${HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE}")
     if (HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE)
         set(HELLOIMGUI_BUILD_IMGUI OFF CACHE BOOL "" FORCE)
-        find_package(imgui CONFIG REQUIRED)
+        _him_check_imgui_package_version()
     else()
         _him_checkout_submodules_if_needed()
         if (HELLOIMGUI_BUILD_IMGUI)

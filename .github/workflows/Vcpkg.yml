@@ -1,0 +1,42 @@
+name: "Vcpkg"
+
+# Test the vcpkg presets: dependencies from vcpkg with hello_imgui's own Dear ImGui (build_vcpkg_default),
+# and Dear ImGui from vcpkg too (build_vcpkg_imgui_package)
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+
+jobs:
+  build:
+    name: Vcpkg
+    runs-on: windows-latest
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg_binary_cache
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Cache vcpkg's built packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+          restore-keys: vcpkg-${{ runner.os }}-
+
+      - name: Build build_vcpkg_default
+        shell: bash
+        run: |
+          export VCPKG_ROOT="$VCPKG_INSTALLATION_ROOT"
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          cmake --preset build_vcpkg_default -B build_default -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_default --config Release -j 3
+
+      - name: Build build_vcpkg_imgui_package
+        shell: bash
+        run: |
+          export VCPKG_ROOT="$VCPKG_INSTALLATION_ROOT"
+          cmake --preset build_vcpkg_imgui_package -B build_imgui_package -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_imgui_package --config Release -j 3

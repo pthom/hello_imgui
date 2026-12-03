@@ -32,45 +32,52 @@
     },
     {
       "name": "build_vcpkg_default",
-      "description": "Build with vcpkg default settings (opengl3 + sdl and glfw)",
+      "description": "opengl3 + glfw and sdl2: the dependencies from vcpkg (vcpkg.json), Dear ImGui from hello_imgui (external/imgui)",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "HELLOIMGUI_USE_GLFW3": "ON",
         "HELLOIMGUI_USE_SDL2": "ON",
-        "HELLOIMGUI_HAS_OPENGL3": "ON",
-        "HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE": "ON"
+        "HELLOIMGUI_HAS_OPENGL3": "ON"
       }
     },
     {
       "name": "build_use_vcpkg_opengl3",
-      "description": "Build with vcpkg default settings (opengl3 + sdl and glfw)",
+      "description": "Same as build_vcpkg_default (kept for existing scripts): opengl3 + glfw and sdl2: the dependencies from vcpkg (vcpkg.json), Dear ImGui from hello_imgui (external/imgui)",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "HELLOIMGUI_USE_GLFW3": "ON",
         "HELLOIMGUI_USE_SDL2": "ON",
-        "HELLOIMGUI_HAS_OPENGL3": "ON",
-        "HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE": "ON"
+        "HELLOIMGUI_HAS_OPENGL3": "ON"
       }
     },
     {
       "name": "build_use_vcpkg_metal",
-      "description": "Build with vcpkg (for metal + sdl and glfw)",
+      "description": "metal + glfw and sdl2: the dependencies from vcpkg (vcpkg.json), Dear ImGui from hello_imgui (external/imgui)",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "HELLOIMGUI_USE_GLFW3": "ON",
         "HELLOIMGUI_USE_SDL2": "ON",
-        "HELLOIMGUI_HAS_METAL": "ON",
-        "HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE": "ON"
+        "HELLOIMGUI_HAS_METAL": "ON"
       }
     },
     {
       "name": "build_use_vcpkg_vulkan",
-      "description": "Build with vcpkg (for vulkan + sdl and glfw)",
+      "description": "vulkan + glfw and sdl2: the dependencies from vcpkg (vcpkg.json), Dear ImGui from hello_imgui (external/imgui)",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "HELLOIMGUI_USE_GLFW3": "ON",
         "HELLOIMGUI_USE_SDL2": "ON",
-        "HELLOIMGUI_HAS_VULKAN": "ON",
+        "HELLOIMGUI_HAS_VULKAN": "ON"
+      }
+    },
+    {
+      "name": "build_vcpkg_imgui_package",
+      "description": "opengl3 + glfw, everything from vcpkg, Dear ImGui included (the vcpkg.json feature imgui-package). No sdl2: vcpkg's imgui has no SDL2 backend",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_MANIFEST_FEATURES": "imgui-package",
+        "HELLOIMGUI_USE_GLFW3": "ON",
+        "HELLOIMGUI_HAS_OPENGL3": "ON",
         "HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE": "ON"
       }
     },

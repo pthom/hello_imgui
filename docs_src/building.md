@@ -5,7 +5,6 @@
 On almost all platforms, HelloImGui can be compiled with simple commands:
 
 ```bash
-```bash
 git clone https://github.com/pthom/hello_imgui.git
 cd hello_imgui
 mkdir build && cd build
@@ -56,58 +55,30 @@ See documentation below (extract from [CMakeLists.txt](https://github.com/pthom/
 
 ## Get dependencies via vcpkg
 
-You can install almost all required dependencies with [vcpkg](https://github.com/microsoft/vcpkg).
+You can install the dependencies with [vcpkg](https://github.com/microsoft/vcpkg). The file [vcpkg.json](https://github.com/pthom/hello_imgui/blob/master/vcpkg.json) lists them: glfw, SDL2, freetype, glad and stb. Dear ImGui is not among them: hello_imgui builds its own copy (`external/imgui`).
 
-Note: this will not support ImGui Test Engine, as it is not available in vcpkg yet.
+The file [CMakePresets.json](https://github.com/pthom/hello_imgui/blob/master/CMakePresets.json) defines presets which use vcpkg:
+- `build_vcpkg_default`: OpenGL3, glfw and SDL2. Also `build_use_vcpkg_metal` and `build_use_vcpkg_vulkan`.
+- `build_vcpkg_imgui_package`: Dear ImGui from vcpkg too (the `vcpkg.json` feature `imgui-package`). OpenGL3 and glfw only: vcpkg's Dear ImGui has no SDL2 backend.
 
-### Manually
-
-The file [vcpkg.json](https://github.com/pthom/hello_imgui/blob/master/vcpkg.json) defines the dependencies required by HelloImGui.
-
-For example:
 ```bash
-# Clone hello_imgui 
+# Clone hello_imgui
 git clone https://github.com/pthom/hello_imgui.git
 cd hello_imgui
-# Clone vcpkg -& bootstrap
+# Clone vcpkg & bootstrap
 git clone https://github.com/microsoft/vcpkg.git
 ./vcpkg/bootstrap-vcpkg.sh
 export VCPKG_ROOT=$(pwd)/vcpkg     # You *need* to set this environment variable
                                    # to tell cmake where to find vcpkg
 
-# Install dependencies required by hello_imgui
-# (they will be read from the vcpkg.json file)
-./vcpkg/vcpkg install
-
-# Build hello_imgui
-mkdir build && cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
-cmake --build . -j 4 
+# Configure with a preset: vcpkg installs the dependencies listed in vcpkg.json
+cmake --preset build_vcpkg_default -B build
+cmake --build build -j 4
 ```
 
-### Using CMake Presets:
+Without presets, pass vcpkg's toolchain: `cmake -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake`. For Dear ImGui from vcpkg, add `-DVCPKG_MANIFEST_FEATURES=imgui-package -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=ON`.
 
-
-The file [CMakePresets.json](https://github.com/pthom/hello_imgui/blob/master/CMakePresets.json) defines several presets which will use vcpkg to grab the required dependencies.
-
-Thus, you can build HelloImGui with vcpkg dependencies, using a CMake preset, like this:
-
-```bash
-# Clone hello_imgui 
-git clone https://github.com/pthom/hello_imgui.git
-cd hello_imgui
-# Clone vcpkg -& bootstrap
-git clone https://github.com/microsoft/vcpkg.git
-./vcpkg/bootstrap-vcpkg.sh
-export VCPKG_ROOT=$(pwd)/vcpkg     # You *need* to set this environment variable
-                                   # to tell cmake where to find vcpkg
-
-# Use the CMake preset "build_vcpkg_default" 
-# This will grab all dependencies from vcpkg, 
-# and use vcpkg toolchain file
-cmake --preset build_vcpkg_default
-cmake --build . -j 4 
-```
+hello_imgui needs a recent Dear ImGui: CMake stops with a message when the imgui package is too old.
 
 
 ## Hello ImGui CMake options

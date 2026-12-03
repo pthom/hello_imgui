@@ -2,41 +2,43 @@
   "dependencies": [
     "freetype",
     "glfw3",
-    "lunasvg",
+    "sdl2",
     {
       "name": "glad",
       "features": [
         "gl-api-43"
       ]
     },
-    "stb",
-    {
-      "name": "imgui",
-      "features": [
-        "opengl3-binding",
-        "vulkan-binding",
-        "vulkan-binding",
+    "stb"
+  ],
+  "features": {
+    "imgui-package": {
+      "description": "Dear ImGui from vcpkg, instead of hello_imgui's own (external/imgui). Use with -DHELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE=ON",
+      "dependencies": [
         {
-          "name": "metal-binding",
-          "platform": "osx"
-        },
-        {
-          "name": "dx11-binding",
-          "platform": "windows"
-        },
-        {
-          "name": "dx12-binding",
-          "platform": "windows"
-        },
-        "glfw-binding",
-        "sdl2-binding",
-        "docking-experimental",
-        "freetype",
-        "freetype-lunasvg"
+          "name": "imgui",
+          "features": [
+            "docking-experimental",
+            "freetype",
+            "freetype-svg",
+            "glfw-binding",
+            "opengl3-binding",
+            "vulkan-binding",
+            {
+              "name": "metal-binding",
+              "platform": "osx"
+            },
+            {
+              "name": "dx11-binding",
+              "platform": "windows"
+            },
+            {
+              "name": "dx12-binding",
+              "platform": "windows"
+            }
+          ]
+        }
       ]
     }
-  ],
-  "overrides": [
-    { "name": "glfw3", "version": "3.3.8" }
-  ]
+  }
 }

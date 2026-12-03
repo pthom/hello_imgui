@@ -1,5 +1,13 @@
 *Version numbers are synced between Hello ImGui and Dear ImGui Bundle, using the scheme `major.minor.patch` where `patch = ImGui_patch × 100 + release`. For example, ImGui v1.92.6 → v1.92.600, and a bugfix release becomes v1.92.601.*
 
+# Unreleased
+
+**vcpkg presets:** they build again ([#172](https://github.com/pthom/hello_imgui/issues/172)).
+* `build_vcpkg_default` and the `build_use_vcpkg_*` presets take glfw, SDL2 and freetype from vcpkg, and build hello_imgui's own Dear ImGui. They took Dear ImGui from vcpkg, pinned at 1.90.6 (a baseline of 2024), too old for hello_imgui.
+* A new preset, `build_vcpkg_imgui_package`, also takes Dear ImGui from vcpkg (the `vcpkg.json` feature `imgui-package`). glfw only: vcpkg's Dear ImGui has no SDL2 backend.
+* The vcpkg baseline is updated (Dear ImGui 1.93.1), and `vcpkg.json` no longer pins glfw 3.3.8.
+* With `HELLOIMGUI_USE_IMGUI_CMAKE_PACKAGE`, CMake stops with a clear message when the imgui package is older than 1.93.0.
+
 # v1.93.100
 
 Dear ImGui 1.93.1, touch screens through [ImGuiTouch](https://github.com/pthom/imgui_touch), callbacks that add instead of replace, and a window that follows a monitor's change of scale on Windows (opt-in). There was no v1.93.0 of Hello ImGui: this release follows v1.92.901.

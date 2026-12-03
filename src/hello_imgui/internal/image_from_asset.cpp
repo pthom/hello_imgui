@@ -129,7 +129,8 @@ namespace HelloImGui
         if (image_data_rgba == NULL)
         {
             IM_ASSERT(false && "_GetCachedImage: Failed to load image!");
-            throw std::runtime_error("_GetCachedImage: Failed to load image!");
+            throw std::runtime_error(std::string("ImageFromAsset: cannot load ") + assetPath
+                                     + " (not found in the assets folders, or not an image)");
         }
         concreteImage->_impl_StoreTexture(concreteImage->Width, concreteImage->Height, image_data_rgba);
         stbi_image_free(image_data_rgba);

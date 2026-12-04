@@ -14,7 +14,8 @@ extern "C" {
   #define WAI_FUNCSPEC
 #endif
 #ifndef WAI_PREFIX
-#define WAI_PREFIX(function) wai_##function
+// hello_imgui's copy: a prefix of its own, so that an app can also link another copy of whereami
+#define WAI_PREFIX(function) hello_imgui_wai_##function
 #endif
 
 /**

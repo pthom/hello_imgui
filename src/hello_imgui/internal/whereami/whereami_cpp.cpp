@@ -5,9 +5,9 @@
 
 std::string wai_getExecutablePath_string()
 {
-    int length = wai_getExecutablePath(NULL, 0, NULL);
+    int length = hello_imgui_wai_getExecutablePath(NULL, 0, NULL);
     char* path = (char*)malloc(length + 1);
-    wai_getExecutablePath(path, length, NULL);
+    hello_imgui_wai_getExecutablePath(path, length, NULL);
     path[length] = '\0';
     std::string result(path);
     free(path);
@@ -16,9 +16,9 @@ std::string wai_getExecutablePath_string()
 
 std::string wai_getModulePath_string()
 {
-    int length = wai_getModulePath(NULL, 0, NULL);
+    int length = hello_imgui_wai_getModulePath(NULL, 0, NULL);
     char* path = (char*)malloc(length + 1);
-    wai_getModulePath(path, length, NULL);
+    hello_imgui_wai_getModulePath(path, length, NULL);
     path[length] = '\0';
     std::string result(path);
     free(path);

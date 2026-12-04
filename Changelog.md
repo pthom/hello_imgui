@@ -10,6 +10,8 @@
 
 **Assets of parallel builds:** the apps of a project copy their assets into the shared `bin/assets` one at a time (a lock). With a parallel build, two apps copying the same file could fail, and leave an app without its assets ([#172](https://github.com/pthom/hello_imgui/issues/172)).
 
+**The bare glfw + OpenGL3 example** (`HELLOIMGUI_BUILD_GLFW_OPENGL3_BARE_EXAMPLE`): it loads its fonts from its assets, copied next to the exe, instead of absolute paths from a developer's machine ([#172](https://github.com/pthom/hello_imgui/issues/172)).
+
 **Windows apps without console:** when an exception escapes `main()`, a message box shows its message, instead of an abort with no message (`HELLOIMGUI_WIN32_AUTO_WINMAIN`, ON by default).
 
 # v1.93.100

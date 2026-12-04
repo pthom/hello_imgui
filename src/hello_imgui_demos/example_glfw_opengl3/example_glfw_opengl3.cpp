@@ -43,6 +43,7 @@
 #endif
 
 #include "hello_imgui/icons_font_awesome_4.h"
+#include "hello_imgui/hello_imgui_assets.h"
 
 
 static void glfw_error_callback(int error, const char* description)
@@ -135,33 +136,33 @@ int main(int, char**)
 
     float fontSize = 15.f;
 
-    const char* fontPath = "/Users/pascal/dvp/OpenSource/ImGuiWork/_Bundle/imgui_bundle_dynfont/external/hello_imgui/hello_imgui/hello_imgui_assets/fonts/DroidSans.ttf";
+    // The fonts are in the app's assets, copied next to the exe: AssetFileFullPath finds them
+    std::string fontPath = HelloImGui::AssetFileFullPath("fonts/DroidSans.ttf");
     float realDisplayFrameBufferScale = 2.f;
     ImFontConfig fontConfig;
     fontConfig.RasterizerDensity = realDisplayFrameBufferScale;
-    ImFont * firstFont = io.Fonts->AddFontFromFileTTF(fontPath, fontSize, &fontConfig);
+    ImFont * firstFont = io.Fonts->AddFontFromFileTTF(fontPath.c_str(), fontSize, &fontConfig);
     // io.FontGlobalScale = 0.5f;  // would make the font too small
 
-    const char* faPath = "/Users/pascal/dvp/OpenSource/ImGuiWork/_Bundle/imgui_bundle_dynfont/external/hello_imgui/hello_imgui/hello_imgui_assets/fonts/fontawesome-webfont.ttf";
+    std::string faPath = HelloImGui::AssetFileFullPath("fonts/fontawesome-webfont.ttf");
     ImFontConfig faConfig;
     faConfig.MergeMode = true;
     faConfig.PixelSnapH = true;
     //faConfig.GlyphMinAdvanceX = icon_font_fize;
     faConfig.RasterizerDensity = realDisplayFrameBufferScale;
-    ImFont * faFont = io.Fonts->AddFontFromFileTTF(faPath, fontSize, &faConfig);
+    ImFont * faFont = io.Fonts->AddFontFromFileTTF(faPath.c_str(), fontSize, &faConfig);
 
-    const char* colorFontFile = "/Users/pascal/dvp/OpenSource/ImGuiWork/_Bundle/imgui_bundle_dynfont/external/hello_imgui/hello_imgui/src/hello_imgui_demos/hello_imgui_demodocking/assets/fonts/Playbox/Playbox-FREE.otf";
+    std::string colorFontFile = HelloImGui::AssetFileFullPath("fonts/Playbox/Playbox-FREE.otf");
     ImFontConfig colorFontConfig;
     colorFontConfig.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_LoadColor;
     colorFontConfig.RasterizerDensity = realDisplayFrameBufferScale;
-    ImFont * colorFont = io.Fonts->AddFontFromFileTTF(colorFontFile, fontSize, &colorFontConfig);
+    ImFont * colorFont = io.Fonts->AddFontFromFileTTF(colorFontFile.c_str(), fontSize, &colorFontConfig);
 
-    //const char* notoColorFile = "/Users/pascal/dvp/OpenSource/ImGuiWork/_Bundle/imgui_dynfont_study/fonts/NotoColorEmoji.ttf";
-    const char* notoColorFile = "/Users/pascal/dvp/OpenSource/ImGuiWork/_Bundle/imgui_bundle_dynfont/bindings/imgui_bundle/demos_assets/fonts/NotoEmoji-Regular.ttf";
+    std::string notoColorFile = HelloImGui::AssetFileFullPath("fonts/NotoEmoji-Regular.ttf");
     ImFontConfig notoColorConfig;
     notoColorConfig.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_LoadColor;
     notoColorConfig.RasterizerDensity = realDisplayFrameBufferScale;
-    ImFont * notoColorFont = io.Fonts->AddFontFromFileTTF(notoColorFile, fontSize, &notoColorConfig);
+    ImFont * notoColorFont = io.Fonts->AddFontFromFileTTF(notoColorFile.c_str(), fontSize, &notoColorConfig);
 
     //ImGui::GetIO().Fonts->Build();
 
